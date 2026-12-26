@@ -1,8 +1,8 @@
-# FileManGL — Full Technical Reference (v1.1.1)
+# FileManGL — Full Technical Reference (v1.1.2)
 
 > WebGL2-accelerated SOLID React file manager with Windows 11 Explorer UX, dual-pane navigation, 3D Disk Treemap, Image Shader Studio, hybrid NTFS ACL + POSIX (0755) permissions, and pluggable VFS / Laravel / Node.js drivers.
 
-- **Version:** 1.1.1
+- **Version:** 1.1.2
 - **License:** MIT
 - **Home:** https://filemangl.truncgil.com/
 - **Demo:** https://filemangl.truncgil.com/demo

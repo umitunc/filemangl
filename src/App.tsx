@@ -39,12 +39,12 @@ const APP_VERSION = pkg.version;
 
 const SHORT_ROUTE_LABELS: Record<
   SupportedLocale,
-  { docs: string; config: string; quality: string; performance: string }
+  { demo: string; docs: string; config: string; quality: string; performance: string }
 > = {
-  tr: { docs: 'Kılavuz', config: 'Ayarlar', quality: 'Kalite', performance: 'Performans' },
-  en: { docs: 'Docs', config: 'Config', quality: 'Quality', performance: 'Performance' },
-  de: { docs: 'Doku', config: 'Konfig', quality: 'Quality', performance: 'Performance' },
-  ru: { docs: 'Справка', config: 'Конфиг', quality: 'Quality', performance: 'Performance' },
+  tr: { demo: 'Demo', docs: 'Kılavuz', config: 'Ayarlar', quality: 'Kalite', performance: 'Performans' },
+  en: { demo: 'Demo', docs: 'Docs', config: 'Config', quality: 'Quality', performance: 'Performance' },
+  de: { demo: 'Demo', docs: 'Doku', config: 'Konfig', quality: 'Quality', performance: 'Performance' },
+  ru: { demo: 'Demo', docs: 'Справка', config: 'Конфиг', quality: 'Quality', performance: 'Performance' },
 };
 
 const INSTALL_COMMANDS: Record<
@@ -248,25 +248,27 @@ export function App() {
         }`}
       >
         {/* ====================================================================
-            SHEETGL-SIZED STICKY GLASSMORPHISM HEADER (1280px • 68px Desktop / 2-Row Mobile)
+            APPLE-CLEAN STICKY GLASSMORPHISM HEADER (1160px • 60px Desktop)
         ==================================================================== */}
         <header className="sticky top-0 z-40 w-full bg-[#070b12]/85 backdrop-blur-xl border-b border-slate-800/60 select-none">
           <div
             className={`${
-              route === 'home' ? 'max-w-[1280px] mx-auto' : 'w-full'
-            } px-3 sm:px-6 py-2.5 lg:py-0 lg:h-[68px] flex flex-wrap lg:flex-nowrap items-center justify-between gap-y-2 gap-x-3 lg:gap-4`}
+              route === 'home' || route === 'documentation'
+                ? 'max-w-[1160px] mx-auto'
+                : 'w-full'
+            } px-4 sm:px-6 h-[60px] flex items-center justify-between gap-3`}
           >
-            {/* LEFT: Brand Logo (size=30) + FileManGL (22px, weight 900, -0.035em) */}
+            {/* LEFT: Brand Logo (size=26) + FileManGL + Version */}
             <a
               href="/"
               onClick={(e) => {
                 e.preventDefault();
                 navigate('/');
               }}
-              className="order-1 flex items-center gap-2 sm:gap-[10px] group shrink-0"
+              className="flex items-center gap-2 group shrink-0"
             >
-              <FileManGLLogo size={30} />
-              <span className="text-[19px] sm:text-[22px] font-black tracking-[-0.035em] text-white leading-none">
+              <FileManGLLogo size={26} />
+              <span className="text-[18px] sm:text-[20px] font-black tracking-[-0.035em] text-white leading-none">
                 FileMan
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2FF58E] via-[#00C8FF] to-[#0077FF]">
                   GL
@@ -277,23 +279,8 @@ export function App() {
               </span>
             </a>
 
-            {/* CENTER: Nav Links (gap=28px on desktop, full-width scrollable bar on mobile/tablet) */}
-            <nav className="order-3 lg:order-2 w-full lg:w-auto pt-2 lg:pt-0 border-t border-slate-800/60 lg:border-t-0 flex items-center justify-between sm:justify-center gap-3 sm:gap-5 xl:gap-[28px] text-[13px] lg:text-[14px] font-medium overflow-x-auto no-scrollbar">
-              <a
-                href="/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  navigate('/');
-                }}
-                className={`whitespace-nowrap shrink-0 px-1.5 py-0.5 rounded transition-colors ${
-                  route === 'home'
-                    ? 'text-[#00C8FF] font-semibold'
-                    : 'text-slate-300 hover:text-[#38BDF8]'
-                }`}
-              >
-                <span>{dict.nav.landing}</span>
-              </a>
-
+            {/* CENTER: 3 Clean Short Navigation Links */}
+            <nav className="hidden md:flex items-center gap-6 text-[13.5px] font-medium shrink-0">
               <a
                 href="/demo"
                 onClick={(e) => {
@@ -306,7 +293,7 @@ export function App() {
                     : 'text-slate-300 hover:text-[#38BDF8]'
                 }`}
               >
-                <span>{dict.nav.liveDemo}</span>
+                <span>{shortLabels.demo}</span>
               </a>
 
               <a
@@ -338,39 +325,21 @@ export function App() {
               >
                 <span>{dict.nav.configurator}</span>
               </a>
-
-              <a
-                href="https://github.com/umitunc/filemangl"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hidden md:inline-flex items-center gap-1.5 text-[14px] font-semibold text-slate-300 hover:text-[#38BDF8] whitespace-nowrap shrink-0 transition-colors"
-              >
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  aria-hidden="true"
-                >
-                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-                </svg>
-                <span>GitHub</span>
-              </a>
             </nav>
 
-            {/* RIGHT: GitHub Icon, Quality/Performance Toggle, Language Dropdown, Theme Toggle, Pill CTA */}
-            <div className="order-2 lg:order-3 flex items-center gap-1.5 sm:gap-[10px] shrink-0">
+            {/* RIGHT: 4 Uniform h-9 Utility Controls */}
+            <div className="flex items-center gap-2 shrink-0">
               <a
                 href="https://github.com/umitunc/filemangl"
                 target="_blank"
                 rel="noopener noreferrer"
-                title="GitHub Repository (umitunc/filemangl)"
+                title="GitHub"
                 aria-label="GitHub"
-                className="hidden sm:flex w-[38px] h-[38px] rounded-[10px] bg-white/[0.05] hover:border-[#38BDF8] border border-white/[0.08] text-slate-200 items-center justify-center shrink-0 transition"
+                className="hidden sm:flex w-9 h-9 rounded-[10px] bg-white/[0.05] hover:border-[#38BDF8] border border-white/[0.08] text-slate-200 items-center justify-center shrink-0 transition"
               >
                 <svg
-                  width="18"
-                  height="18"
+                  width="17"
+                  height="17"
                   viewBox="0 0 24 24"
                   fill="currentColor"
                   aria-hidden="true"
@@ -393,7 +362,7 @@ export function App() {
                     ? 'WebGL2 GPU: Quality'
                     : 'WebGL2 GPU: Performance'
                 }
-                className={`min-w-[98px] sm:min-w-[116px] h-[34px] sm:h-[38px] px-2 sm:px-2.5 rounded-[10px] border text-[11px] sm:text-[12px] font-semibold flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 transition ${
+                className={`min-w-[92px] h-9 px-2.5 rounded-[10px] border text-[12px] font-semibold flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 transition ${
                   isQualityMode
                     ? 'bg-emerald-500/10 border-emerald-500/35 text-emerald-300 hover:border-emerald-400'
                     : 'bg-amber-500/10 border-amber-500/35 text-amber-300 hover:border-amber-400'
@@ -410,6 +379,7 @@ export function App() {
               </button>
 
               <LanguageDropdown
+                compact
                 locale={config.locale}
                 onSelectLocale={(locale) => handleUpdateConfig({ locale })}
               />
@@ -421,7 +391,7 @@ export function App() {
                     theme: config.theme === 'light' ? 'dark' : 'light',
                   })
                 }
-                className="w-[34px] h-[34px] sm:w-[38px] sm:h-[38px] rounded-[10px] bg-[#0D111A] hover:border-[#38BDF8] border border-white/[0.08] text-slate-200 flex items-center justify-center shrink-0 transition"
+                className="w-9 h-9 rounded-[10px] bg-[#0D111A] hover:border-[#38BDF8] border border-white/[0.08] text-slate-200 flex items-center justify-center shrink-0 transition"
                 title="Dark / Light Tema"
                 aria-label="Dark / Light Tema"
               >
@@ -431,21 +401,6 @@ export function App() {
                   <Sun className="w-4 h-4 text-amber-400" aria-hidden="true" />
                 )}
               </button>
-
-              {route !== 'demo' && (
-                <a
-                  href="/demo"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    navigate('/demo');
-                  }}
-                  style={{ color: '#ffffff' }}
-                  className="hidden sm:inline-flex px-3.5 py-2 lg:px-[20px] lg:py-[10px] rounded-full bg-gradient-to-r from-[#18E092] via-[#00B4F5] to-[#0062D6] hover:brightness-110 hover:-translate-y-[1px] font-sans text-xs lg:text-[13.5px] font-bold text-white items-center gap-1.5 lg:gap-2 whitespace-nowrap shrink-0 shadow-[0_4px_18px_rgba(2,132,199,0.45)] transition-all"
-                >
-                  <span>{dict.nav.startDemo}</span>
-                  <span className="text-[15px] leading-none" aria-hidden="true">→</span>
-                </a>
-              )}
             </div>
           </div>
         </header>

@@ -44,7 +44,7 @@ export const LanguageDropdown: React.FC<LanguageDropdownProps> = ({
         aria-label={`${activeMeta.label} (${activeMeta.code.toUpperCase()})`}
         className={`flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 transition ${
           compact
-            ? 'min-w-[68px] px-2 py-1 rounded-lg text-[11px] hover:bg-slate-800/60 text-slate-200'
+            ? 'min-w-[68px] h-9 px-2 rounded-[10px] bg-white/[0.05] hover:border-[#38BDF8] border border-white/[0.08] text-[11.5px] font-bold text-slate-100'
             : 'min-w-[84px] h-[34px] sm:h-[38px] px-2.5 rounded-[10px] bg-white/[0.05] hover:border-[#38BDF8] border border-white/[0.08] text-[12px] font-bold text-slate-100'
         }`}
         title={`${activeMeta.label} (${activeMeta.code.toUpperCase()})`}

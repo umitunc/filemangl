@@ -81,6 +81,13 @@ describe('JSON Localization (i18n: TR / EN / DE / RU) & URL Routing (/demo, /doc
     expect(document.body.textContent).not.toContain('🇹🇷');
     expect(document.body.textContent).not.toContain('🇬🇧');
 
+    // Ensure header stays uncluttered: single GitHub link, 3 clean nav links, no horizontal scrollbar
+    const headerEl = container.querySelector('header') as HTMLElement;
+    const navEl = headerEl.querySelector('nav') as HTMLElement;
+    expect(headerEl.querySelectorAll('a[href="https://github.com/umitunc/filemangl"]').length).toBe(1);
+    expect(navEl.querySelectorAll('a').length).toBe(3);
+    expect(navEl.className).not.toContain('overflow-x-auto');
+
     // Toggle WebGL Quality / Performance mode
     const qualityToggle = screen.getByTestId('webgl-quality-toggle');
     const initialPressed = qualityToggle.getAttribute('aria-pressed');

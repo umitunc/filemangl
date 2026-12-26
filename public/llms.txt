@@ -1,6 +1,6 @@
 # FileManGL
 
-> Open-source WebGL2-accelerated SOLID React file manager (v1.1.1) with Windows 11 Explorer views, dual-pane navigation, 3D Disk Treemap, Image Shader Studio, hybrid NTFS ACL + POSIX permissions, and VFS / Laravel / Node.js drivers.
+> Open-source WebGL2-accelerated SOLID React file manager (v1.1.2) with Windows 11 Explorer views, dual-pane navigation, 3D Disk Treemap, Image Shader Studio, hybrid NTFS ACL + POSIX permissions, and VFS / Laravel / Node.js drivers.
 
 ## Primary Pages
 - [Home](https://filemangl.truncgil.com/): Overview, install commands, and interactive preview.
@@ -12,10 +12,10 @@
 - [Verified Facts](https://filemangl.truncgil.com/facts.html): Canonical specs and entity details.
 - [Full Markdown Reference](https://filemangl.truncgil.com/llms-full.txt): Capabilities, comparison matrix, and FAQ.
 - [GitHub](https://github.com/umitunc/filemangl): Source code and issues.
-- [npm](https://www.npmjs.com/package/filemangl): `npm install filemangl` (v1.1.1).
+- [npm](https://www.npmjs.com/package/filemangl): `npm install filemangl` (v1.1.2).
 
 ## Quick Facts
-- Version: 1.1.1
+- Version: 1.1.2
 - License: MIT
 - Peer Dependencies: React >= 18, react-dom >= 18
 - Languages: TypeScript (UI locales: TR, EN, DE, RU)
